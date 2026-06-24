@@ -11,6 +11,8 @@ def home():
     return f"""
     <h1>{os.getenv('APP_NAME')}</h1>
     <h3>Environment : {os.getenv('SITE_ENV')}</h3>
+    <h2>🚀 CI/CD Test Successful</h2>
+    <p>Updated on 24 June 2026</p>
     """
 
 @app.route("/health")
