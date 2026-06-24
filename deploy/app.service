@@ -1,0 +1,19 @@
+[Unit]
+Description=Flask Gunicorn Service
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/demo-flask-app
+
+EnvironmentFile=/home/ubuntu/demo-flask-app/.env
+
+ExecStart=/home/ubuntu/demo-flask-app/venv/bin/gunicorn \
+--workers 2 \
+--bind 0.0.0.0:8000 \
+app:app
+
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
