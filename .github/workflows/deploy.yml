@@ -11,7 +11,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
       - name: Deploy to EC2
         uses: appleboy/ssh-action@v1.0.3
@@ -22,14 +23,12 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
 
           script: |
-            cd /home/ubuntu/demo-flask-app
+            echo "Connected Successfully"
+
+            cd /home/ubuntu/AWS-demo-flask-app
+
+            pwd
+
+            ls -la
 
             git pull origin main
-
-            /home/ubuntu/demo-flask-app/venv/bin/pip install -r requirements.txt
-
-            sudo systemctl restart flaskapp
-
-            sudo systemctl restart nginx
-
-            curl http://localhost/health            
